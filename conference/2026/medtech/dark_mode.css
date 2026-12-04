@@ -1,0 +1,114 @@
+/* Dark mode for decks that use conference_slides.css.
+   Load it after that file:
+       css: [../assets/conference_slides.css, ../assets/dark_mode.css]
+   and include theme_toggle.html, which adds the switch:
+       include-after-body: ../assets/theme_toggle.html
+   Everything here applies only when <body> has the class "dark-mode", so the light
+   deck is unchanged. Switch with the button at top right or the T key. */
+
+body.dark-mode {
+  --r-background-color: #12161b;
+  --r-main-color: #e4e7ea;
+  --r-heading-color: #f2f5f7;
+  --r-link-color: #7cc4ff;
+  background-color: #12161b;
+}
+
+body.dark-mode .reveal {
+  background-color: #12161b;
+  color: #e4e7ea;
+}
+
+body, .reveal { transition: background-color 0.25s ease, color 0.25s ease; }
+
+/* Headings */
+body.dark-mode .reveal h1 { color: #ffffff; }
+body.dark-mode .reveal h2 { color: #eef2f5; border-bottom-color: #6ea8d8; }
+body.dark-mode .reveal h3,
+body.dark-mode .reveal h4,
+body.dark-mode .reveal h5,
+body.dark-mode .reveal h6 { color: #cdd8e2; }
+body.dark-mode .reveal .subtitle,
+body.dark-mode .reveal .quarto-title-author-name,
+body.dark-mode .reveal .quarto-title-affiliation,
+body.dark-mode .reveal .institute,
+body.dark-mode .reveal .date { color: #cdd8e2; }
+
+/* Emphasis and links: lighter versions of the light-mode colours */
+body.dark-mode .reveal strong { color: #ff8f7a; }
+body.dark-mode .reveal em { color: #7cc4ff; }
+body.dark-mode .reveal a { color: #7cc4ff; }
+body.dark-mode .reveal a:hover { color: #8fe08f; }
+
+/* Tables */
+body.dark-mode .reveal table { color: #e4e7ea; }
+body.dark-mode .reveal th { background-color: #2f6792; color: #ffffff; border-color: #2f6792; }
+body.dark-mode .reveal td { border-color: #39434e; }
+body.dark-mode .reveal table tbody tr { border-color: #39434e; }
+
+/* Quotes, boxes, captions, code */
+body.dark-mode .reveal blockquote { background-color: #1b232c; color: #d3dae0; border-left-color: #5fbf6a; box-shadow: none; }
+body.dark-mode .highlight-box { background-color: #1b232c; }
+body.dark-mode .caption,
+body.dark-mode .reveal figcaption { color: #a9b4be; }
+body.dark-mode .reveal pre { background-color: #0d1117; box-shadow: none; }
+body.dark-mode .reveal code { color: #e4e7ea; }
+body.dark-mode #refs { color: #e4e7ea; }
+
+/* Footer, slide number, progress bar */
+body.dark-mode .reveal .footer,
+body.dark-mode .reveal .footer p,
+body.dark-mode .reveal .footer h4,
+body.dark-mode .reveal .footer h5,
+body.dark-mode .reveal .footer h6 { color: #8d98a2; }
+body.dark-mode .reveal .slide-number { color: #e4e7ea; background-color: rgba(110, 200, 120, 0.18); }
+body.dark-mode .reveal .slide-number a { color: #e4e7ea; }
+body.dark-mode .reveal .progress { background: rgba(255, 255, 255, 0.15); }
+body.dark-mode .reveal .controls { color: #7cc4ff; }
+body.dark-mode .reveal .slide-menu-button .fa-bars::before { filter: invert(1); }
+
+/* Charts. Transparent charts drawn for a white page have dark text and lines, so in dark
+   mode their lightness is flipped while their colours are kept (blue stays blue, red stays
+   red). Add the class .no-invert to any image that must not be changed, such as a photograph:
+       ![](figures/photo.jpg){.no-invert}                                                  */
+body.dark-mode .reveal .slides img:not(.no-invert),
+body.dark-mode .reveal .slides svg.chart {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* Click-to-enlarge (lightbox). The filter flips everything painted by the image element,
+   including its own background and shadow, so in dark mode the image carries neither:
+   the dark panel is painted by its container, which is not filtered. */
+body.dark-mode .glightbox-clean .gslide-media { background: #12161b; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+body.dark-mode .gslide-media img { background: transparent; box-shadow: none; }
+body.dark-mode .gslide-media img:not(.no-invert) { filter: invert(1) hue-rotate(180deg); }
+body.dark-mode .goverlay { background: rgba(6, 8, 10, 0.94); }
+body.dark-mode .glightbox-clean .gslide-description { background: #12161b; }
+body.dark-mode .glightbox-clean .gslide-title { color: #eef2f5; }
+
+/* The logo keeps its own colours on a light plate */
+body.dark-mode .reveal .slide-logo {
+  background-color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* The switch: a half-light, half-dark disc drawn with CSS, so it needs no icon font */
+#theme-toggle {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 40;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid #7f8c8d;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #2c3e50 0 50%, #ffffff 50% 100%);
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+#theme-toggle:hover, #theme-toggle:focus-visible { opacity: 1; }
+body.dark-mode #theme-toggle { transform: rotate(180deg); border-color: #a9b4be; }
+.print-pdf #theme-toggle { display: none; }
+@media print { #theme-toggle { display: none; } }

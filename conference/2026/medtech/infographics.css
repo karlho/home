@@ -1,0 +1,89 @@
+/* Infographic slides: inline SVG built step by step with reveal.js fragments.
+   Load after conference_slides.css and dark_mode.css. Colours are variables, so the
+   drawings follow the light / dark switch without being inverted. */
+
+.reveal .ig {
+  --ig-ink: #2c3e50;
+  --ig-muted: #6b7a88;
+  --ig-line: #b3bfca;
+  --ig-box: #f3f6f9;
+  --ig-blue: #4682b4;
+  --ig-blue-soft: #a9c7e0;
+  --ig-red: #b22222;
+  --ig-green: #2e8b57;
+  --ig-teal: #0f8a7e;
+  --ig-gold: #c08a1e;
+  --ig-silver: #8a97a3;
+  --ig-violet: #6f5fc0;
+  --ig-on-accent: #ffffff;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 500px;   /* leaves room for the title above and the footer and logo below */
+  margin: 0 auto;
+}
+body.dark-mode .reveal .ig {
+  --ig-ink: #e6e9ec;
+  --ig-muted: #a2aeb9;
+  --ig-line: #50606f;
+  --ig-box: #1c252e;
+  --ig-blue: #74b8ee;
+  --ig-blue-soft: #3c6a8f;
+  --ig-red: #ff8f7a;
+  --ig-green: #6fd39a;
+  --ig-teal: #5fd0c2;
+  --ig-gold: #e9bb5e;
+  --ig-silver: #b9c3cc;
+  --ig-violet: #ab9cf2;
+  --ig-on-accent: #10151a;
+}
+
+.reveal .ig text { font-family: inherit; fill: var(--ig-ink); font-size: 20px; }
+.reveal .ig .t-label { font-size: 15px; letter-spacing: 0.09em; fill: var(--ig-muted); font-weight: 700; }
+.reveal .ig .t-small { font-size: 17px; fill: var(--ig-muted); }
+.reveal .ig .t-strong { font-weight: 700; }
+.reveal .ig .t-big { font-size: 30px; font-weight: 700; }
+.reveal .ig .t-step { font-size: 21px; font-weight: 700; }
+.reveal .ig .t-on { fill: var(--ig-on-accent); font-weight: 700; }
+.reveal .ig .t-blue { fill: var(--ig-blue); }
+.reveal .ig .t-red { fill: var(--ig-red); }
+.reveal .ig .t-green { fill: var(--ig-green); }
+.reveal .ig .t-teal { fill: var(--ig-teal); }
+.reveal .ig .t-gold { fill: var(--ig-gold); }
+.reveal .ig .t-violet { fill: var(--ig-violet); }
+
+.reveal .ig .box { fill: var(--ig-box); stroke: var(--ig-line); stroke-width: 1.5; }
+.reveal .ig .box-blue { fill: var(--ig-box); stroke: var(--ig-blue); stroke-width: 3; }
+.reveal .ig .ring-blue { fill: none; stroke: var(--ig-blue); stroke-width: 4; }
+.reveal .ig .f-blue { fill: var(--ig-blue); }
+.reveal .ig .f-blue-soft { fill: var(--ig-blue-soft); }
+.reveal .ig .f-red { fill: var(--ig-red); }
+.reveal .ig .f-green { fill: var(--ig-green); }
+.reveal .ig .f-teal { fill: var(--ig-teal); }
+.reveal .ig .f-gold { fill: var(--ig-gold); }
+.reveal .ig .f-silver { fill: var(--ig-silver); }
+.reveal .ig .f-violet { fill: var(--ig-violet); }
+.reveal .ig .f-line { fill: var(--ig-line); }
+.reveal .ig .f-muted { fill: var(--ig-muted); }
+.reveal .ig .ln { fill: none; stroke: var(--ig-line); stroke-width: 2.5; }
+.reveal .ig .ln-blue { fill: none; stroke: var(--ig-blue); stroke-width: 3.5; }
+.reveal .ig .ln-gold { fill: none; stroke: var(--ig-gold); stroke-width: 3.5; }
+.reveal .ig .ln-green { fill: none; stroke: var(--ig-green); stroke-width: 3; }
+.reveal .ig .ln-red { fill: none; stroke: var(--ig-red); stroke-width: 3; }
+.reveal .ig .dash { stroke-dasharray: 9 7; }
+
+/* Steps appear with a fade; lines draw themselves; bars grow from the left. */
+.reveal .ig .fragment { transition: opacity 0.45s ease; }
+.reveal .ig .draw { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); transition: stroke-dashoffset 0.9s ease 0.1s; }
+.reveal .ig .fragment.visible .draw,
+.reveal .ig .draw.fragment.visible { stroke-dashoffset: 0; }
+.reveal .ig .grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s; }
+.reveal .ig .fragment.visible .grow,
+.reveal .ig .grow.fragment.visible { transform: scaleX(1); }
+
+/* Printing and PDF export show the finished drawing. */
+.print-pdf .reveal .ig .draw { stroke-dashoffset: 0; }
+.print-pdf .reveal .ig .grow { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .ig .fragment, .reveal .ig .draw, .reveal .ig .grow { transition: none; }
+}

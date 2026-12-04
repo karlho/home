@@ -1,0 +1,66 @@
+<!-- Light / dark switch for reveal.js decks. Pair with dark_mode.css.
+     Button at top right, or press T. The choice is remembered on this computer.
+     Open the deck with ?theme=dark or ?theme=light to force a mode. -->
+<script>
+(function () {
+  var KEY = "deck-theme";
+  var btn = document.createElement("button");
+  btn.id = "theme-toggle";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Switch between light and dark mode");
+
+  function isDark() { return document.body.classList.contains("dark-mode"); }
+  function apply(mode) {
+    document.body.classList.toggle("dark-mode", mode === "dark");
+    btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    btn.title = (mode === "dark" ? "Switch to light mode" : "Switch to dark mode") + " (T)";
+  }
+  function toggle() {
+    var mode = isDark() ? "light" : "dark";
+    apply(mode);
+    try { window.localStorage.setItem(KEY, mode); } catch (e) { /* storage unavailable: choice lasts this session */ }
+  }
+
+  var start = "light";
+  try { start = window.localStorage.getItem(KEY) || start; } catch (e) {}
+  var forced = /[?&]theme=(dark|light)\b/.exec(window.location.search);
+  if (forced) { start = forced[1]; }
+
+  btn.addEventListener("click", function () { toggle(); btn.blur(); });
+  document.body.appendChild(btn);
+  apply(start);
+
+  // Click-to-enlarge makes a new copy of the image. If the original is marked .no-invert
+  // (a photograph, say), mark the copy too, so dark mode leaves it alone there as well.
+  function carryNoInvert(img) {
+    var marked = document.querySelectorAll(".reveal .slides img.no-invert");
+    for (var i = 0; i < marked.length; i++) {
+      var link = marked[i].closest ? marked[i].closest("a") : null;
+      if (marked[i].src === img.src || (link && link.href === img.src)) { img.classList.add("no-invert"); return; }
+    }
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function (changes) {
+      changes.forEach(function (c) {
+        Array.prototype.forEach.call(c.addedNodes, function (n) {
+          if (n.nodeType !== 1) { return; }
+          var imgs = n.matches && n.matches(".gslide-media img") ? [n] : (n.querySelectorAll ? n.querySelectorAll(".gslide-media img") : []);
+          Array.prototype.forEach.call(imgs, carryNoInvert);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  var bound = false;
+  function bindKey() {
+    if (bound || !window.Reveal || !window.Reveal.addKeyBinding) { return; }
+    bound = true;
+    window.Reveal.addKeyBinding({ keyCode: 84, key: "T", description: "Switch light / dark mode" }, toggle);
+  }
+  if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) { bindKey(); }
+  else if (window.Reveal && window.Reveal.on) { window.Reveal.on("ready", bindKey); }
+  window.addEventListener("load", function () {
+    if (window.Reveal && window.Reveal.on && !bound) { window.Reveal.on("ready", bindKey); bindKey(); }
+  });
+})();
+</script>

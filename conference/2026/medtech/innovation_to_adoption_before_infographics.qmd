@@ -1,0 +1,429 @@
+---
+title: "From Innovation to Adoption"
+subtitle: "Linked Data, Synthetic Data and Training Data for Health AI"
+author: "Karl Ho"
+institute: "University of Texas at Dallas"
+format:
+  revealjs:
+    theme: [default]
+    css: [conference_slides.css, dark_mode.css]
+    include-after-body: theme_toggle.html
+    logo: eppslogo.png
+    slide-number: c/t
+    self-contained: true
+    embed-resources: true
+    width: 1280
+    height: 720
+    margin: 0.06
+    scrollable: true
+    incremental: true
+    lightbox: true
+    footer: "MedTech International Forum 2026: From Innovation to Adoption"
+---
+
+## Speaker
+
+**Karl Ho** · University of Texas at Dallas (UTD)
+
+::: {.nonincremental}
+- AI Pedagogy Fellow, UTD
+- Co-Founder, Social Data Analytics and Research program, UTD
+- Director, Taiwan Studies Initiative, UTD
+- Director, Taiwan Research Academy
+:::
+
+[karlho.com](https://karlho.com)
+
+::: {.notes}
+00:00–00:45, including title. One sentence on each role, then move on.
+:::
+
+## Why this talk: adoption is now a data question
+
+**Data, Policy and Governance for HealthTech**  
+Keynote 4 · Taipei · December 4, 2026 · 15:20–15:40
+
+> A U.S. buyer asks a Taiwanese partner to reserve capacity for a breast cancer medicine. Dispensed units have risen. Total spending has fallen. What evidence would justify taking the order?
+
+Taiwan builds the hardware the AI revolution runs on. The next advantage is knowing who will use a product, who will pay for it, and whether they will reorder.
+
+The data revolution put much of that evidence in public files. The AI revolution makes it cheap to analyse, and just as cheap to get wrong.
+
+::: {.notes}
+00:45–02:15. Rama Dhuwaraha opened with the data infrastructure, governance and return on investment behind a smart hospital. Sir Peter Hunter's keynote addresses human digital twins for precision medicine. Jenny Hoffmann's keynote takes a prototype toward the patient. After the break, follow the product into the market: how do we know whether people can afford care, whether a payer will cover it and whether the buyer will reorder? The order question returns near the end with numbers.
+:::
+
+## What the new AI means for three audiences
+
+:::: {.columns}
+::: {.column width="33%"}
+### Manufacturers
+Capacity decisions can rest on measured demand: units, payer and contracted share, checked before the line is reserved.
+:::
+::: {.column width="33%"}
+### R&D
+The payer's question, "is it needed in this population?", becomes a design input. Simulation is for planning studies, with the result checked against behaviour.
+:::
+::: {.column width="33%"}
+### Investors
+The asset is linked data and tested models. Ask of any forecast: how did it perform on data it had not seen?
+:::
+::::
+
+::: {.notes}
+02:15–03:30. General-purpose language models are available to every competitor. What they cannot supply is evidence about a specific product, payer and population, or a record of having been tested. Each column is answered with an example later: demand for a medicine, a diagnostic whose uptake bent when the payer set limits, and two models scored against outcomes they had not seen.
+:::
+
+## How to capitalise: three moves from data science
+
+| Move | What it gives you | Evidence in this talk |
+|---|---|---|
+| **1 · Link** data | Who the patients, payers and events are | Survivors' costs; outbreak records; billing for a new test |
+| **2 · Simulate** with synthetic data | Fast, low-cost what-if questions | A silicon sample scored against real answers |
+| **3 · Train** on observed outcomes | Models that predict what you sell | Targets and tests for a domain-specific Health AI |
+
+Each move is tested against what actually happened before money depends on it.
+
+::: {.notes}
+03:30–04:15. This is the map of the talk. The three moves are in order of dependence: simulation is only as good as the linked data behind it, and training is only as good as the outcomes it is scored against.
+:::
+
+## Link records to people: which survivors face high costs again?
+
+![](figures/spending_profiles.png){width="78%" fig-alt="Forecasts versus observed next-year means for three prior spending groups. The observed means are 991, 1,976 and 4,897 dollars."}
+
+In the U.S. medical expenditure survey, **10,184 condition records** describe **1,250 cancer survivors**. Linked and followed for two years: survivors who paid **$2,000 or more** out of pocket were forecast **$3,380** the next year and actually averaged **$4,897**.
+
+::: {.notes}
+04:15–06:00. Survivorship is counted from diagnosis onward (National Cancer Institute). In the 2024 MEPS cancer supplement, 1,250 respondents had a positive supplement weight; 1,223 matched to 10,184 condition records and the other 27 were kept in the cohort. Counting each condition as a person, or dropping the 27, would change the population. For the longitudinal study, Panels 25 and 26 provided 1,376 development records; the frozen estimates were compared with Panel 27, 880 people, of whom 234 were in the highest band. The forecast recovered the ordering, underestimated the highest group by $1,517 per person and overestimated the middle group. Payments are by the person or family for all medical care, in nominal dollars; they do not identify spending on cancer care. Descriptive point estimates; no design-based confidence intervals.
+:::
+
+## Link records to events: whose outbreaks are missing?
+
+:::: {.columns}
+::: {.column width="58%"}
+![](figures/shock_national.png){fig-alt="Outbreaks reported to CDC by year, 2009 to 2023, falling sharply in 2020."}
+:::
+::: {.column width="42%"}
+- Reports to the U.S. system fell to **39%** of normal in 2020
+- Outbreaks tracked nationally did not fall
+- States ranged from **no reports** to **more than before**
+- A curated global database holds **under 1%** of local outbreaks
+:::
+::::
+
+Every dataset records who was able to report.
+
+::: {.notes}
+06:00–07:30. CDC National Outbreak Reporting System, 66,713 reports; states report voluntarily. Baseline 2015–2019: 4,213 a year; 2020: 1,642 (39%); 2021: 2,018 (48%); 2022: 70%; 2023: 91%.
+The timing: January–February 2020 ran at 84% of the same months in earlier years, March at 43%, and April–December at 17%. Spring 2021 returned to normal, then the second half of 2021 fell back to about half (backup slide has the monthly chart).
+Two things happened at once. Fewer outbreaks: restaurants, schools and travel were restricted, and school outbreaks fell to 23% of normal in 2020. Fewer reports: the health departments that investigate outbreaks were working on COVID-19.
+Signs that reporting, not only illness, fell: (1) CDC's active surveillance, which goes to laboratories to count infections, found 26% fewer infections in 2020, while outbreak reports fell 61%. (2) Multistate outbreaks, found through national laboratory networks, stayed at 101% of baseline; single-state ones fell to 43%. (3) The median state kept 41%, but three states reported none in 2020–2021 and three reported more than before.
+CDC's own reading of 2020 is that both decreased exposure and decreased detection played a part. Say "consistent with", not "shows". Do not name states unless verified with CDC; recent years can still be revised.
+Linked against a curated database for 2000–2021: 0.2–0.5% of single-state outbreaks and 11–20% of multistate ones appear in it.
+The point for this audience: a model or a market estimate built on 2020–2021 records would read a reporting gap as a fall in disease.
+:::
+
+## Link records to payers: a new test's uptake bent when coverage changed
+
+:::: {.columns}
+::: {.column width="62%"}
+![](figures/panel_adoption.png){fig-alt="Multiplex stool panels billed to Medicare by panel size, 2013 to 2024, rising to 2018 and falling after coverage limits in 2019."}
+:::
+::: {.column width="38%"}
+A newer stool test in U.S. Medicare billing:
+
+- **22%** of stool pathogen tests within four years
+- **21%** six years later
+- Largest panel: **87%** of panels in 2018, **24%** in 2024
+- A fifth of the tests, **88%** of the payments
+:::
+::::
+
+::: {.notes}
+07:30–09:00. CMS, Medicare Physician & Other Practitioners by Geography and Service, 2013–2024. First billed 2015; share of stool pathogen tests 4% (2015), 21.5% (2018), 14.7% (2020), 20.5% (2024). Payments for panels peaked at $42.9 million in 2018 and were $16.2 million in 2024. In 2019 Medicare contractors limited coverage of panels with 12 or more targets to severely ill or immunosuppressed patients; the 6–11 target panel then grew from 5,470 to 35,367. The pandemic also began in 2020, so say "consistent with". Limits: traditional Medicare only, independent laboratories and offices, no hospital-billed tests. For R&D: the payer's evidence question shaped the product mix more than the technology did.
+:::
+
+## Simulate: can a silicon sample reproduce bill difficulty?
+
+![](figures/reported_vs_predicted.png){width="85%" fig-alt="The model overpredicts bill difficulty in both groups. The overall weighted survey rate is 7.9 percent and the model estimate is 22.4 percent."}
+
+Among **869** survivors with valid answers in both rounds, the language model predicted **22.4%** household bill difficulty. Respondents reported **7.9%**. A two-rate benchmark predicted **6.9%**.
+
+::: {.notes}
+09:00–11:00. The silicon-sample experiment follows Argyle et al. The model received grouped profiles from age, sex, income, prior household bill difficulty and individual spending, with the later answer withheld. Probabilities from GPT-5.4 mini were mapped to people and weighted. Among the 796 with no prior difficulty the model estimated 18.4% and the observed rate was 4.9%. Across the holdout the two-rate benchmark also had lower weighted Brier error, 0.0632 against 0.0933. More synthetic draws do not fix systematic overprediction. Use such profiles to design an affordability interview; validate against observed behaviour before using them to budget services or predict purchases.
+:::
+
+## Three kinds of synthetic data, one rule
+
+| Kind | Stands in for | Example | Good for |
+|---|---|---|---|
+| Digital twin | One patient | Sir Peter Hunter's keynote | Device design, personalised care |
+| Synthetic scenario | A population or market | Outbreaks no record would hold: 65% in a normal year, 85% in a shock *(simulated)* | Planning and stress tests |
+| Silicon sample | Survey respondents | Bill difficulty: 22.4% predicted, 7.9% reported | Drafting questions and study designs |
+
+**The rule:** check synthetic results against observed behaviour before budgets or orders depend on them.
+
+::: {.notes}
+11:00–12:00. The scenario figures come from a generator calibrated to the outbreak records and rest on one assumption: every state truly has the outbreak rate that the best-reporting tenth of states report. They are consequences of that assumption, not measurements. The same generator showed that a standard estimate of events missed by two records returned 44% to 121% of a planted truth. Synthetic data shows what assumptions imply; it adds no observed people or events.
+:::
+
+## Apply it: more anastrozole was dispensed for fewer total dollars
+
+![](figures/medicine.png){width="82%" fig-alt="Dispensed units rose from 96.9 to 111.3 million between 2020 and 2024. Gross Part D spending fell from 38.0 to 32.1 million dollars."}
+
+U.S. Medicare Part D, 2020–2024: **96.9m → 111.3m dosage units** and **$38.0m → $32.1m gross spending**. Aggregate spending per unit fell from **$0.39 to $0.29**.
+
+::: {.notes}
+12:00–13:30. Back to the buyer's question. Anastrozole is used, among other things, as adjuvant endocrine therapy for postmenopausal women with early hormone receptor–positive breast cancer. National CMS product row named Anastrozole, generic name Anastrozole, all manufacturers; the Arimidex branded row is excluded. Beneficiaries: 357,412 in 2020 and 434,294 in 2024. Volume rose 14.9%; gross spending fell 15.5%, much of it in the last year. The per-unit figure divides total gross spending by total dosage units; the manufacturer sees a different net price. The series contains no diagnosis, no buyer commitments and no information on tablets consumed.
+:::
+
+## What would a 2027 order look like?
+
+Start from **111.3 million** dispensed units in 2024. Suppose a U.S. partner can contract **1%** of this Medicare channel.
+
+| Assumed annual change, 2024–27 | 2027 channel units | Units attributable to a 1% contract |
+|---|---:|---:|
+| 2% decline | 104.7 million | 1.05 million |
+| Flat | 111.3 million | 1.11 million |
+| 4% growth | 125.2 million | 1.25 million |
+
+The buyer must verify the contracted share. At the flat volume, **each $0.01 of net contribution per unit is worth about $11,100 annually** before fixed costs.
+
+::: {.notes}
+13:30–15:00. Three planning scenarios without assigned probabilities; the annual change is compounded for three years. Factory units assume one supplied unit per dispensed unit, steady inventory and no losses. Ask the buyer for pack size, yields, returns, existing inventory and contracted volume. At 1,112,827 units a one-cent contribution is $11,128 before fixed costs. The public series cannot establish the buyer's offered price. A policy change belongs in the model too: the Part D annual out-of-pocket threshold was $2,000 in 2025 and $2,100 in 2026, both after the last observation here (backup slide).
+:::
+
+## Train: what should a domain-specific Health AI predict?
+
+| Prediction | Observed outcome for training | Test before use |
+|---|---|---|
+| Survivor affordability | Next-year payments and reported household hardship | Hold out later survivors. Check errors by prior spending and coverage. |
+| Medicine demand | Dispensed units by product, payer and month | Compare forecasts with simple trends across successive periods. |
+| Supplier orders | Buyer orders, inventory and net contract prices | Test order volume and contribution against the partner's actual results. |
+
+Train on observed outcomes, keep the test set apart, and require every model to beat a simple baseline. Here a plain trend on 2020–2023 predicted **108.6m** units for 2024 against **111.3m** observed.
+
+::: {.notes}
+15:00–17:00. The trend extrapolates compound annual growth for one more year and was 2.4% low; a carry-forward forecast would be 5.2% low. One holdout year is a demonstration, not model selection. Two baselines in this talk did the job of keeping models honest: the two-rate benchmark beat the language model on bill difficulty, and the plain trend set the bar for demand. In our record-matching work the data sit in three tiers: hand-checked records for testing only, automatic links for training, and synthetic pairs for training. Our first review sheet could not fail anything, so it was redesigned to show alternatives. A language model can extract candidate product codes and benefit rules from dated documents; a pharmacist or reimbursement specialist approves mappings before a numeric model uses them, and a model owner signs off on out-of-period performance.
+:::
+
+## How Taiwan can capitalise
+
+:::: {.columns}
+::: {.column width="33%"}
+### Manufacturers
+Tie capacity to verified demand. Ask every buyer for units, payer mix and contracted share.
+:::
+::: {.column width="33%"}
+### R&D
+Design for the payer's question from the start. Use synthetic data to plan pilots, then run them.
+:::
+::: {.column width="33%"}
+### Investors
+Fund linked data and tested models. Ask for the holdout result and the name of the person who signed off.
+:::
+::::
+
+Hardware made Taiwan indispensable to AI. Evidence about adoption is the layer that can be built next.
+
+::: {.notes}
+17:00–18:15. Returns to the three audiences from the opening, each with one action. The examples were from the United States because that is where the public files are richest; the method carries to any market whose payers and regulators publish data. Limits to state: United States only, descriptive estimates, one holdout year for demand, Medicare only for the billing data.
+:::
+
+## What would justify a pilot order in Taiwan?
+
+**For the U.S. buyer:** Bring the product identifier, payer mix, monthly sell-through and a proposed net unit price.
+
+**For the Taiwanese manufacturing partner:** Bring the minimum economic lot, lead time, quality requirements and variable cost. For a device, replace the drug dosage unit with the reimbursable device or kit.
+
+**Panel question:** What evidence would both partners accept before turning an estimate of patient need into a repeat production order?
+
+::: {.notes}
+18:15–20:00. Conclude before the 15:40 industry keynote. The contract development and manufacturing organization (CDMO) can connect the demand scenario to a qualification lot, a margin and a purchase commitment. Each interventional device needs its own evidence on eligibility and use per procedure. Invite the industry speaker to describe how a buyer translates that evidence into a pilot, and the panel to discuss who verifies the numbers when the product crosses health systems. Leave the sources slide for questions.
+:::
+
+## Sources and replication {.smaller}
+
+**Cancer survivorship and anastrozole.** National Cancer Institute. [Survivorship definitions](https://cancercontrol.cancer.gov/ocs/definitions) · [Anastrozole and its indications](https://www.cancer.gov/about-cancer/treatment/drugs/anastrozole)
+
+**Survey and market evidence.** AHRQ, MEPS HC-234, HC-244, HC-252 and 2024 HC-255/256. CMS, Medicare Part D Spending by Drug, data years 2020–2024. [MEPS files](https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp) · [CMS data](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug) · [Part D policy](https://www.cms.gov/files/document/finalcalendaryear2026partdredesignprograminstructionsg.pdf)
+
+**Outbreak records and billing.** CDC, National Outbreak Reporting System, 1971–2023. CMS, Medicare Physician & Other Practitioners by Geography and Service, 2013–2024. CMS, Health Expenditures by State of Residence. A licensed curated infectious disease database, U.S. outbreaks 2000–2021.
+
+**Silicon sampling.** Argyle, Lisa P., et al. 2023. “Out of One, Many.” *Political Analysis* 31 (3): 337–51. Bisbee, James, et al. 2024. “Synthetic Replacements for Human Survey Data?” *Political Analysis* 32 (4): 401–16. [Argyle et al.](https://doi.org/10.1017/pan.2023.2) · [Bisbee et al.](https://doi.org/10.1017/pan.2024.5)
+
+**Program.** Fourth MedTech International Forum, December 4, 2026. Speaker transitions follow the supplied program and Rama Dhuwaraha’s opening presentation.
+
+# Data and methods
+
+## Data used in this study {.smaller}
+
+| Source | Owner | One row is | Coverage | Used for |
+|---|---|---|---|---|
+| Medical Expenditure Panel Survey | AHRQ | A person, with condition records | U.S., panels 25–27; 2024 cancer supplement | Survivors' costs; silicon-sample test |
+| Medicare Part D Spending by Drug | CMS | A drug product in a year | U.S., 2020–2024 | Anastrozole demand |
+| National Outbreak Reporting System | CDC | An outbreak report | U.S., 1971–2023; 66,713 reports | Reporting gaps |
+| Curated infectious disease database | Licensed | An outbreak event | U.S., 2000–2021; 2,148 human outbreaks | What a curated source captures |
+| Health Expenditures by State of Residence | CMS | A state in a year | U.S., 1991–2020 | Spending against reporting |
+| Medicare payments by state and billing code | CMS | A billing code in a state and year | U.S., 2013–2024 | Uptake of a new test |
+
+All public except the curated database. Each answers a different question: who is ill, who reports, who pays.
+
+::: {.notes}
+Reference page; show only if asked. MEPS files: HC-234, HC-244, HC-252 and 2024 HC-255/256. The curated database is GIDEON; name it only if permission is confirmed. Its 2022 data exceeded the export limit and is left out. Limits to state if asked: MEPS spending is for all care, not cancer care; Part D figures are gross spending, not net price; outbreak reporting is voluntary; the Medicare billing file covers traditional Medicare, independent laboratories and offices only, and "state" is where the provider bills.
+:::
+
+## Data for future versions {.smaller}
+
+| Source | What it would add |
+|---|---|
+| Medicaid Provider Spending (HHS) | Billing by code for people under 65, 2018–2024 |
+| FoodNet laboratory practices and surveillance (CDC) | Test methods in about 700 laboratories, including hospitals; infections by age |
+| Disease Expenditure Project (IHME) | Spending by condition, age, sex and county, 2010–2019 |
+| Seroprevalence surveys (CDC) | Infections against reported cases, by state |
+| Census population tables | The base for building population segments |
+| Device clearance records (FDA) | When competing products entered the market |
+| Partner data: orders, sell-through, net prices | The outcomes a supplier's model must predict |
+| Taiwan's National Health Insurance data | The same methods applied to Taiwan's own population |
+
+The public files describe the market. Only partner data describes the order.
+
+::: {.notes}
+Reference page. The first four have been checked against their owners' pages during this project. The census, FDA and Taiwan rows are from general knowledge and their access terms have not been checked; say "to explore". Medicaid data is very large and its quality varies by state. Commercial insurance claims for working-age adults exist only in paid or restricted databases. The last two rows are the invitation to this audience: partner data and Taiwan's own data are what would turn a method into a product.
+:::
+
+## Method 1 · Record linkage {.smaller}
+
+| Kind of link | Where we used it | How | Check |
+|---|---|---|---|
+| **Records to people** | Survey condition records to survivors | Exact match on survey year and person identifier; summarise once per person | 1,223 of 1,250 matched; the other 27 kept |
+| **Records to events** | Curated database to official outbreak reports | Score agreement on place, size, subtype, source and year; each official report used once | Placebo run with shifted years |
+| **Tables to tables** | Outbreak reports to state spending; billing by code and year | Join on state or year after matching the level of geography | Confirm what "state" means in each file |
+
+Event linkage, 2000–2021: **172** matched and **218** possible of 1,216. Coincidence explains about **8%** of matches and **43%** of possibles.
+
+::: {.notes}
+Reference page. Three different operations share the name "linkage". The first is deterministic. The second is approximate, because the curated database gives a year, a state and a case count but no dates; the placebo run shifts its years by three and four so that no true match is possible and counts what still matches. Net of coincidence about 283 of 1,216 (23%) are real links, which is a floor: hand review suggests the rule is strict. The third is a join of aggregates, where the risk is mismatched units: in the Medicare billing file "state" is where the laboratory bills, not where patients live. The curated database was linked to CDC records; CMS data entered through the state and billing joins.
+:::
+
+## Method 2 · Silicon samples and synthetic data
+
+:::: {.columns}
+::: {.column width="50%"}
+### Silicon sample
+
+::: {.nonincremental}
+1. Group survey respondents into profiles: age, sex, income, prior bill difficulty, spending
+2. Withhold the later answer
+3. Ask a language model for the probability of bill difficulty
+4. Map probabilities to people and apply survey weights
+5. Score against what respondents reported, and against a simple benchmark
+:::
+
+Result: **22.4%** predicted, **7.9%** reported, benchmark **6.9%**.
+:::
+::: {.column width="50%"}
+### Synthetic scenario
+
+::: {.nonincremental}
+1. Calibrate a generator to the records: reporting by state, outbreak sizes
+2. State the assumption about what truly happened
+3. Let each record system observe the simulated events
+4. Compare scenarios
+5. Plant a known truth and test whether a method finds it
+:::
+
+Result *(simulated)*: **65%** of outbreaks in no record in a normal year, **85%** in a shock.
+:::
+::::
+
+::: {.notes}
+Reference page. Silicon sample: 869 survivors with valid answers in both rounds; GPT-5.4 mini; weighted Brier error 0.0933 for the model against 0.0632 for the two-rate benchmark; the design follows Argyle et al. Synthetic scenario: assumes every state truly has the outbreak rate reported by the best-reporting tenth of states; the normal year reproduces the real total of about 4,000 reports and the shock reproduces 2020. The planted-truth test showed a standard two-source estimate returning 44% to 121% of the truth. A silicon sample imitates respondents; a synthetic scenario imitates a population of events; neither adds observed data.
+:::
+
+## Method 3 · Training data for Health AI models {.smaller}
+
+| Step | What it means | Where we are |
+|---|---|---|
+| 1. Fix the target | One prediction with an observed outcome: next-year cost, units dispensed, a correct record match | Three targets defined |
+| 2. Build three sets | **Gold:** hand-checked, for testing only. **Silver:** strongest automatic links. **Synthetic:** labelled pairs with known truth | 126 silver links; 5,000 synthetic pairs; gold under review |
+| 3. Set a baseline | A simple rule or trend every model must beat | Rule: right in 92% of matches it calls, finds 39% *(synthetic pairs)*. Trend: 2.4% low for 2024 |
+| 4. Train or adapt | Fit an open model on silver and synthetic data | Not started |
+| 5. Test and renew | Score on gold and on a later period; a named owner signs off; repeat when conditions change | Not started |
+
+A model trained on its own test set makes the test meaningless, so gold never enters training.
+
+::: {.notes}
+Reference page. Be plain that no model has been trained: the work so far is the data and the tests. The baseline figures for record matching come from 5,000 synthetic pairs built from public CDC records and depend on the generator's noise settings. The first hand-review sheet could not fail anything, because it showed only the pair the rule already favoured; it was redesigned to show alternatives. For facts such as rates and prices, a model that looks them up in a maintained table is more reliable than one trained to recall them; training is better spent on skills such as reasoning about incomplete records.
+:::
+
+# Backup
+
+## Cancer survivorship changes the market question
+
+A survivor may still be receiving treatment. The National Cancer Institute defines survivorship from diagnosis onward.
+
+**The patient question.** Among U.S. adults with a history of cancer, whose medical expenses stay high the following year?
+
+**The product question.** How much generic anastrozole does Medicare Part D dispense? One use is adjuvant endocrine therapy for postmenopausal women with early hormone receptor–positive breast cancer.
+
+::: {.notes}
+The survey includes adults with many types of cancer. The medicine is a narrower example of continuing care after initial treatment. The public drug totals span indications and do not identify individual survivors or treatment stage. A tablet dispensed does not establish that it was taken.
+:::
+
+## How 10,184 condition records describe 1,250 people
+
+In the **2024 MEPS cancer supplement**, 1,250 respondents had a positive supplement weight. Of these, 1,223 matched to 10,184 condition records. We retained the other 27 in the cohort.
+
+For linkage, match the survey year and person identifier, verify the panel, then summarize conditions once per person. The records include conditions unrelated to cancer.
+
+For the **longitudinal study**, follow the same adult across two years. Apply the longitudinal weight and reserve the latest study panel to test predictions.
+
+::: {.notes}
+Begin with the survivor roster and left-join condition summaries. The 2024 supplement is a separate linkage audit; it is not part of the panel holdout. In Panels 25–27 we selected baseline age 18+, a reported cancer history, both years in scope and positive LONGWT. MEPS covers the civilian noninstitutionalized population. Synthetic draws add no observed survivors. Public Medicare drug totals are a separate product series without a MEPS person identifier.
+:::
+
+## A policy change belongs in the demand model
+
+The Medicare Part D annual out-of-pocket threshold for covered drugs was **$2,000 in 2025** and **$2,100 in 2026**. Both years follow the last observation in our product series.
+
+**A testable question for a U.S. partner:** Did refill patterns change among breast cancer survivors with high prior drug spending?
+
+Compare pharmacy fills across benefit years, accounting for prior drug spending, coverage and treatment changes. The MEPS all-care spending measure and the Part D drug threshold cover different expenses.
+
+::: {.notes}
+The cap applies across covered Part D drugs. It is not a price for anastrozole. Whether the reform affected use of this low-gross-cost generic is an empirical question. Source: CMS, Final Calendar Year 2026 Part D Redesign Program Instructions.
+:::
+
+## Outbreak reports month by month, 2019–2022
+
+![](figures/shock_monthly.png){width="88%" fig-alt="Monthly outbreak reports to CDC as a share of the same month's 2015 to 2019 average, falling to under 20 percent from April 2020."}
+
+::: {.notes}
+Each month is compared with the same month in 2015–2019, so the winter peak cancels out. April–December 2020 ran at 17% of normal. Reports returned to normal in April–June 2021, then fell again in the second half of 2021 and in January 2022, periods of high COVID-19 activity. By setting, 2020 against baseline: schools 23%, child day care 21%, restaurants 32%, long-term care 50%. Illnesses in reported outbreaks fell from about 102,000 a year to about 36,000.
+:::
+
+## What a curated database captures, by outbreak size
+
+![](figures/capture_by_size.png){width="80%" fig-alt="Share of CDC outbreaks also found in a curated database, by size and by single-state versus multistate."}
+
+::: {.notes}
+2000–2021, 40,843 CDC reports in scope. Single-state outbreaks: 0.2% matched, 0.5% with possibles. Multistate: 11% matched, 20% with possibles. A placebo run with shifted years put coincidence at about 8% of matched pairs and 43% of possible pairs. The figure names the database; confirm permission before showing it.
+:::
+
+## Each state against its own baseline, 2020–2021
+
+![](figures/shock_states.png){height="600" fig-alt="Each state's outbreak reports in 2020 and 2021 as a share of its own 2015 to 2019 average."}
+
+::: {.notes}
+Median state 41%. Baseline reporting already varied 129-fold per person between states. Health spending per person does not explain the differences.
+:::
+
+## Synthetic scenarios: who would record a new shock?
+
+![](figures/synthetic_scenarios.png){width="88%" fig-alt="Simulated outbreaks in one year by which record holds them, under three scenarios."}
+
+::: {.notes}
+Simulated. Assumes every state truly has the outbreak rate reported by the best-reporting tenth of states. Normal year 65% in neither record; pandemic-like shock 85%; every state reporting like the top quarter 26%.
+:::
